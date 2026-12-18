@@ -124,17 +124,25 @@ final class LudoEngineTests: XCTestCase {
         XCTAssertTrue(redEvs.contains(.tokenLandedSafe(owner: .red, tokenIndex: 0, trackIndex: 8)))
 
         // Yellow walks from progress 6 (track 31) to track 8 = +29 steps (progress 35)
+        // Yellow lands on tracks: 36, 41, 46, 51, 4, 8. Keep Red's filler tokens on tracks 0 & 5 (disjoint).
         var rem = 29
+        var fillerTurn = 0
         while rem > 0 {
+            XCTAssertEqual(engine.currentPlayer, .yellow)
             let step = min(5, rem)
             let yr = engine.rollDice(forcedValue: step)
             let evs = engine.applyMove(yr.options.first { $0.tokenIndex == 0 }!)
             rem -= step
             if rem == 0 {
+                XCTAssertEqual(BoardGeometry.absoluteTrackIndex(for: .yellow, progress: engine.tokens[.yellow]![0].progress), 8)
                 XCTAssertFalse(evs.contains { if case .tokenCaptured = $0 { return true }; return false })
                 XCTAssertEqual(engine.tokens[.red]?[0].progress, 9) // Red survives on star!
             } else {
-                engine.applyMove(engine.rollDice(forcedValue: 1).options.first { $0.tokenIndex == 2 }!)
+                XCTAssertEqual(engine.currentPlayer, .red)
+                let fillerIdx = (fillerTurn % 3) + 1
+                let fillerRoll = fillerTurn < 3 ? 1 : 5
+                fillerTurn += 1
+                engine.applyMove(engine.rollDice(forcedValue: fillerRoll).options.first { $0.tokenIndex == fillerIdx }!)
             }
         }
     }
