@@ -233,6 +233,7 @@ public final class LudoBoardScene: SKScene {
             CGPoint(x: -radius, y: radius * 0.6), CGPoint(x: radius, y: radius * 0.6),
             CGPoint(x: -radius, y: -radius * 0.6), CGPoint(x: radius, y: -radius * 0.6)
         ]
+        }
     }
 
     // MARK: - Turn & Selection Affordances
