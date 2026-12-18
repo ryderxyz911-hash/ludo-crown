@@ -36,48 +36,60 @@ public enum AnimationTimings {
 
     // MARK: - Verified Easing Vocabulary (sineInOut, backOut, backIn, quadOut, elasticOut, bounceOut)
 
-    public static let backOut: SKActionTimingFunction = { t in
-        let c1: Float = 1.70158
-        let c3: Float = c1 + 1.0
-        let x = t - 1.0
-        return 1.0 + c3 * x * x * x + c1 * x * x
+    public static var backOut: SKActionTimingFunction {
+        { t in
+            let c1: Float = 1.70158
+            let c3: Float = c1 + 1.0
+            let x = t - 1.0
+            return 1.0 + c3 * x * x * x + c1 * x * x
+        }
     }
 
-    public static let backIn: SKActionTimingFunction = { t in
-        let c1: Float = 1.70158
-        let c3: Float = c1 + 1.0
-        return c3 * t * t * t - c1 * t * t
+    public static var backIn: SKActionTimingFunction {
+        { t in
+            let c1: Float = 1.70158
+            let c3: Float = c1 + 1.0
+            return c3 * t * t * t - c1 * t * t
+        }
     }
 
-    public static let sineInOut: SKActionTimingFunction = { t in
-        return -(cos(Float.pi * t) - 1.0) / 2.0
+    public static var sineInOut: SKActionTimingFunction {
+        { t in
+            return -(cos(Float.pi * t) - 1.0) / 2.0
+        }
     }
 
-    public static let quadOut: SKActionTimingFunction = { t in
-        return 1.0 - (1.0 - t) * (1.0 - t)
+    public static var quadOut: SKActionTimingFunction {
+        { t in
+            return 1.0 - (1.0 - t) * (1.0 - t)
+        }
     }
 
-    public static let elasticOut: SKActionTimingFunction = { t in
-        if t <= 0 { return 0 }
-        if t >= 1 { return 1 }
-        let c4 = (2.0 * Float.pi) / 3.0
-        return pow(2.0, -10.0 * t) * sin((t * 10.0 - 0.75) * c4) + 1.0
+    public static var elasticOut: SKActionTimingFunction {
+        { t in
+            if t <= 0 { return 0 }
+            if t >= 1 { return 1 }
+            let c4 = (2.0 * Float.pi) / 3.0
+            return pow(2.0, -10.0 * t) * sin((t * 10.0 - 0.75) * c4) + 1.0
+        }
     }
 
-    public static let bounceOut: SKActionTimingFunction = { t in
-        let n1: Float = 7.5625
-        let d1: Float = 2.75
-        if t < 1.0 / d1 {
-            return n1 * t * t
-        } else if t < 2.0 / d1 {
-            let x = t - 1.5 / d1
-            return n1 * x * x + 0.75
-        } else if t < 2.5 / d1 {
-            let x = t - 2.25 / d1
-            return n1 * x * x + 0.9375
-        } else {
-            let x = t - 2.625 / d1
-            return n1 * x * x + 0.984375
+    public static var bounceOut: SKActionTimingFunction {
+        { t in
+            let n1: Float = 7.5625
+            let d1: Float = 2.75
+            if t < 1.0 / d1 {
+                return n1 * t * t
+            } else if t < 2.0 / d1 {
+                let x = t - 1.5 / d1
+                return n1 * x * x + 0.75
+            } else if t < 2.5 / d1 {
+                let x = t - 2.25 / d1
+                return n1 * x * x + 0.9375
+            } else {
+                let x = t - 2.625 / d1
+                return n1 * x * x + 0.984375
+            }
         }
     }
 }
