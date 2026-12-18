@@ -24,10 +24,19 @@ jobs:
           xcodebuild -showsdks
           xcrun simctl list devices available | head -30
 
-      - name: Install XcodeGen
+      - name: Install XcodeGen (prebuilt universal binary)
         run: |
-          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
-          xcodegen --version
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            curl -fsSL -L https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip -o /tmp/xcodegen.zip
+            rm -rf /tmp/xcodegen_dist
+            unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen_dist
+            XCG_BIN=$(find /tmp/xcodegen_dist -type f -name xcodegen | head -n 1)
+            chmod +x "$XCG_BIN"
+            echo "$(dirname "$XCG_BIN")" >> "$GITHUB_PATH"
+            "$XCG_BIN" --version
+          else
+            xcodegen --version
+          fi
 
       - name: Generate Xcode project
         run: xcodegen generate
