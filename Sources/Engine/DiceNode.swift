@@ -147,7 +147,7 @@ public final class DiceNode: SKNode {
         ])
         run(SKAction.repeatForever(SKAction.sequence([wait, SKAction.run { [weak self] in
             Task { @MainActor [weak self] in
-                self?.diceSprite.run(wiggle)
+                self?.diceSprite.runSync(wiggle)
             }
         }])), withKey: nudgeKey)
     }
@@ -296,6 +296,11 @@ public final class DiceNode: SKNode {
 }
 
 extension SKNode {
+    @MainActor
+    func runSync(_ action: SKAction) {
+        self.run(action)
+    }
+
     @MainActor
     func runAsync(_ action: SKAction) async {
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in

@@ -253,7 +253,7 @@ public final class FXManager {
                             let dist = CGFloat.random(in: 45...105)
                             let move = SKAction.moveBy(x: cos(angle) * dist, y: sin(angle) * dist - 18, duration: 1.05)
                             move.timingFunction = AnimationTimings.quadOut
-                            s.run(SKAction.sequence([SKAction.group([move, SKAction.fadeOut(withDuration: 1.05)]), .removeFromParent()]))
+                            s.runSync(SKAction.sequence([SKAction.group([move, SKAction.fadeOut(withDuration: 1.05)]), .removeFromParent()]))
                         }
                     }
                 }

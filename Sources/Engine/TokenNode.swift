@@ -209,7 +209,7 @@ public final class TokenNode: SKNode {
             spark.position = self.position
             spark.zPosition = self.zPosition - 1
             parentScene.addChild(spark)
-            spark.run(SKAction.sequence([
+            spark.runSync(SKAction.sequence([
                 SKAction.group([SKAction.fadeOut(withDuration: 0.34 / speed), SKAction.scale(to: 0.25, duration: 0.34 / speed)]),
                 .removeFromParent()
             ]))
@@ -228,8 +228,8 @@ public final class TokenNode: SKNode {
         let squash = SKAction.group([SKAction.scaleX(to: 1.08, duration: dur * 0.3), SKAction.scaleY(to: 0.92, duration: dur * 0.3)])
         let restore = SKAction.scale(to: 1.0, duration: dur * 0.3)
 
-        bodySprite.run(SKAction.sequence([hopUp, hopDown]))
-        bodySprite.run(SKAction.sequence([stretch, squash, restore]))
+        bodySprite.runSync(SKAction.sequence([hopUp, hopDown]))
+        bodySprite.runSync(SKAction.sequence([stretch, squash, restore]))
         await runAsync(move)
     }
 
